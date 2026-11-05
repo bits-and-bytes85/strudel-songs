@@ -1,0 +1,95 @@
+// note("36 43, 52 59 62 64").sound("gm_electric_guitar_muted")
+//note("[36 34 41 39]/4").sound("gm_acoustic_bass")
+
+// note("<[36 48]*4 [34 46]*4 [41 53]*4 [39 51]*4>")
+// .sound("gm_acoustic_bass")
+
+
+
+let section_1 = stack(
+  "0"
+  .off(1/4, add(2))
+  .off(1/2, add(4))
+  .n()
+  .scale("C:minor")
+  .s("gm_electric_guitar_clean"),
+
+  "0"
+  .off(1/4, add(2))
+  .off(1/2, add(4))
+  .n()
+  .scale("C:minor")
+  .s("gm_electric_guitar_clean")
+)
+
+let section_2 = stack(
+"1"
+.off(1/4, add(2))
+.off(1/2, add(4))
+.n()
+.scale("C:minor")
+.s("gm_electric_guitar_clean"),
+
+"1"
+.off(1/4, add(2))
+.off(1/2, add(4))
+.n()
+.scale("C:minor")
+.s("gm_electric_guitar_clean")
+
+
+)
+
+// let section_3 = stack(
+//     note("<g1 bb1 d2 f1>")
+// .add(note("0,.1")) // <------ chorus
+// .s("sawtooth").scope()
+
+
+// )
+
+arrange (
+  [4, section_1],
+  [4, section_2],
+).cpm(30);
+
+
+
+const cello = note(
+"<[c3 g2 ab2 eb2] [f2 c3 ab2 g2]>")
+.color("grey").sound("gm_tremolo_strings:3")
+const violin_p1 = note(
+"<[eb5 d5 c5 bb4] [ab4 g4 ab4 b4]>")
+.color("blue")
+const violin_p2 = note(
+"<[c5 bb4 ab4 g4] [f4 eb4 f4 eb4]>")
+.color("green")
+const violin_p3 = note(
+"<[c4 eb4 g4 f4 eb4 c4 eb4 d4] [c4 ab3 c4 g4 f4 ab4 g4 f4]>")
+.color("purple")
+const violin_p4 = note(
+"<[eb4 c4 d4 bb4 c5 eb5 g5 g4] [ab4 f4 g4 eb4 c4 c5 [c5@3 b4]@2]>")
+.color("red")
+
+const violins = [violin_p1, violin_p2, violin_p3, violin_p4]
+
+
+cello$: "<~@2 0@18>".pick([cello])
+guitar$: cat(section_1, section_2)
+
+violin1$: "<~@4 0@2 1@2 2@2 3@2 0@2 1@2 2@2 3@2>".pick(violins)
+.sound("gm_tremolo_strings:0")
+violin2$: "<~@6 0@2 1@2 2@2 3@2 0@2 1@2 2@2>".pick(violins)
+.sound("gm_tremolo_strings:1")
+violin3$: "<~@8 0@2 1@2 2@2 3@2 0@2 1@2 >".pick(violins)
+.sound("gm_tremolo_strings:2")
+all(x => x.release(.2))
+
+
+
+//some sneaky heist type beat
+
+//   note("g1 bb1 <c2 eb2> d2")
+// .s("sawtooth")
+// .lpf(400).lpenv(4)
+// .scope()
