@@ -1,3 +1,5 @@
+// credit goes to ian storm, ron van den beuken, menmo for the original song
+
 let bassProg = "<[c2 c3]*4 [bb1 bb2]*4 [f2 f3]*4 [eb2 eb3]*4>"
 let stabProg = "<c4 bb3 f4 eb4>"
 let arpPattern = "<[~ 0] 2 [0 2] [~ 2] [~ 0] 1 [0 1] [~ 1] [~ 0] 3 [0 3] [~ 3] [~ 0] 2 [0 2] [~ 2]>*4"
