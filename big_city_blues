@@ -41,7 +41,7 @@ let drumsBuild = sound("~ rim <~ rim> rim, ~ hh <~ sd> hh")
   .gain(0.3)
   .room(0.3)
 
-let melodyClimax = note("<[c4 eb4 g4 bb4] [g3 bb3 d4 f4] [bb3 d4 f4 g4] [f4 d4 c4 g3]>")
+let melody2 = note("<[c4 eb4 g4 bb4] [g3 bb3 d4 f4] [bb3 d4 f4 g4] [f4 d4 c4 g3]>")
   .sound("gm_alto_sax")
   .gain(0.4)
   .attack(0.1)
@@ -49,7 +49,7 @@ let melodyClimax = note("<[c4 eb4 g4 bb4] [g3 bb3 d4 f4] [bb3 d4 f4 g4] [f4 d4 c
   .room(0.4)
   .fast(1)
 
-let melodyClimax2 = note("<[eb4 g4 bb4 d5] [bb3 d4 f4 g4] [d4 f4 g4 bb4] [g4 eb4 c4 c4]>")
+let melody3 = note("<[eb4 g4 bb4 d5] [bb3 d4 f4 g4] [d4 f4 g4 bb4] [g4 eb4 c4 c4]>")
   .sound("gm_alto_sax")
   .gain(0.45)
   .attack(0.1)
@@ -57,7 +57,7 @@ let melodyClimax2 = note("<[eb4 g4 bb4 d5] [bb3 d4 f4 g4] [d4 f4 g4 bb4] [g4 eb4
   .room(0.5)
   .fast(1)
 
-let melodyReturn = note("<f4 f4 [f4 d#4@1.5] [c4@2 ~]>")
+let melody4 = note("<f4 f4 f4 [~@2.2 d#4@1.5 c4@1.5 ~]>")
   .sound("gm_trumpet")
   .gain(0.6)
   .attack(0.1)
@@ -67,7 +67,6 @@ let melodyReturn = note("<f4 f4 [f4 d#4@1.5] [c4@2 ~]>")
   .vib(3)
   .vibmod(0.04)
 
-// --- Sections ---
 
 let intro = stack(chordsSoft, melody)
 
@@ -75,15 +74,15 @@ let verse = stack(chords, melody, bass)
 
 let fullBand = stack(chords, melody, bass, drums)
 
-let buildup = stack(chords, melody, bassWalk, drumsBuild)
+let buildup = stack(chords, melody2, bassWalk, drumsBuild)
 
-let climax = stack(chords, melodyClimax, bass, drums)
+let climax = stack(chords, melody3, bass, drums)
 
-let climax2 = stack(chords, melodyClimax2, bassWalk, drumsBuild)
+let climax2 = stack(chords, melody4, bassWalk, drumsBuild)
 
-let comedown = stack(chordsSoft, melodyReturn, bass, drums.gain(0.15))
+let comedown = stack(chordsSoft, melody4, bass, drums.gain(0.15))
 
-let outro = stack(chordsSoft.gain(0.25), melodyReturn.gain(0.4))
+let outro = stack(chordsSoft.gain(0.25), melody4.gain(0.4))
 
 arrange(
   [4, intro],
