@@ -75,7 +75,7 @@ let breakdown = stack(
   melody.gain(0.35)
 )
 
-let finalDrive = stack(
+let drive2 = stack(
   pad,
   arpBass,
   drums,
@@ -95,6 +95,6 @@ arrange(
   [8, drive],
   [8, climax],
   [4, breakdown],
-  [10, finalDrive],
+  [10, drive2],
   [4, outro]
 ).cpm(34);
